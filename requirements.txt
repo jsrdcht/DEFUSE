@@ -1,0 +1,10 @@
+accelerate
+diffusers
+numpy
+Pillow
+PyYAML
+scikit-learn
+torch
+torchvision
+tqdm
+transformers
