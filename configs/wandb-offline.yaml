@@ -1,0 +1,12 @@
+extends: base.yaml
+
+training:
+  output_dir: ../outputs/wandb-offline
+
+logging:
+  backends: [local, wandb]
+  wandb:
+    project: defuse
+    name: sdxl-reconstruction
+    tags: [sdxl, reconstruction]
+    mode: offline

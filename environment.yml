@@ -1,0 +1,13 @@
+name: defuse
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.4.1
+  - torchvision=0.19.1
+  - pytorch-cuda=11.8
+  - pip
+  - pip:
+      - -e .[wandb]

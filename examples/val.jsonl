@@ -1,0 +1,5 @@
+{"image_path":"clean_dark.ppm","text":"","label":"clean"}
+{"image_path":"clean_light.ppm","text":"","label":"clean"}
+{"image_path":"backdoor_red.ppm","text":"","label":"backdoor"}
+{"image_path":"backdoor_blue.ppm","text":"","label":"backdoor"}
+

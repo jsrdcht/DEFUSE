@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "defuse-reconstruction"
+version = "0.1.0"
+description = "Minimal SDXL representation reconstruction training and evaluation pipeline"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+classifiers = ["License :: OSI Approved :: MIT License"]
+dependencies = [
+  "accelerate>=1.0",
+  "diffusers>=0.33",
+  "numpy>=1.24",
+  "omegaconf>=2.3",
+  "Pillow>=10",
+  "PyYAML>=6",
+  "scikit-image>=0.22",
+  "scikit-learn>=1.4",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "transformers>=4.48",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.18"]
+
+[project.scripts]
+defuse-train = "defuse.train:main"
+defuse-reconstruct = "defuse.reconstruct:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["defuse*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

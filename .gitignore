@@ -1,27 +1,38 @@
-# Python
+# Private files
+CLAUDE.md
+instructions.md
+task.md
 __pycache__/
 *.py[cod]
 *.egg-info/
+.claude/
+.codex/
+.cursor/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+tmp/
+AGENTS.md
+artifacts/
+references/
 
-# Environments
-.venv/
-venv/
-env/
-
-# Experiments and models
-checkpoints/
-outputs/
-runs/
-wandb/
-*.ckpt
-*.pth
-*.pt
-*.safetensors
-
-# Editors and operating systems
 .DS_Store
-.idea/
-.vscode/
+*~
+*.swp
+*.swo
+*.tmp
+*.temp
+*.sync-conflict-*
+
+outputs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+.env
+.env.*
+!.env.example
+*.pem
+*.key

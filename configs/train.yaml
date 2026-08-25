@@ -1,0 +1,67 @@
+seed: 42
+
+model:
+  type: sdxl
+  pretrained: stabilityai/stable-diffusion-xl-base-1.0
+  image_tokens: 4
+  include_text_tokens: false
+
+encoder:
+  type: hf_clip
+  model: openai/clip-vit-base-patch32
+  checkpoint: ../checkpoints/clip-backdoor.pt
+  feature_mode: global
+
+data:
+  train_manifest: ../asset/defuse_in900_train.jsonl
+  val_manifest: ../asset/defuse_in900_val.jsonl
+  root: ../data/imagenet-1k
+  val_root: ..
+  resolution: 224
+  center_crop: true
+  num_workers: 0
+
+training:
+  output_dir: ../outputs/defuse_in900_best_encoder_30k
+  batch_size: 1
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  max_steps: 30000
+  gradient_accumulation_steps: 16
+  mixed_precision: fp16
+  checkpoint_interval: 3000
+  checkpoint_keep_last: 2
+  eval_interval: 2000
+  max_grad_norm: null
+  resume: null
+
+evaluation:
+  num_samples: 100
+  batch_size: 1
+  run_at_start: true
+  run_at_end: true
+  seed: 1234
+  inference_steps: 25
+  dino_model: facebook/dinov2-base
+  save_images: 4
+  dino_threshold: 0.1
+
+reconstruction:
+  checkpoint: null
+  manifest: ../asset/defuse_in900_val.jsonl
+  output_dir: ../outputs/defuse_in900_best_encoder_30k-reconstruct
+
+logging:
+  backends: [local, wandb]
+  level: INFO
+  train_interval: 1
+  train_dino_interval: 200
+  wandb:
+    project: defuse
+    entity: null
+    name: in900-clip-backdoor-30k
+    group: in900-epoch1
+    tags: [sdxl, clip-backdoor, in900, best-encoder, 30k]
+    mode: online
+    run_id: null
+    resume: auto

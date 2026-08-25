@@ -1,0 +1,59 @@
+seed: 42
+model:
+  type: sdxl
+  pretrained: stabilityai/stable-diffusion-xl-base-1.0
+  image_tokens: 4
+  include_text_tokens: false
+encoder:
+  type: hf_clip
+  model: openai/clip-vit-base-patch32
+  checkpoint: null
+  feature_mode: global
+data:
+  train_manifest: ../examples/train.jsonl
+  val_manifest: ../examples/val.jsonl
+  root: ../examples
+  resolution: 64
+  center_crop: true
+  num_workers: 2
+training:
+  output_dir: ../outputs/baseline
+  batch_size: 1
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  max_steps: 1000
+  gradient_accumulation_steps: 1
+  mixed_precision: fp16
+  checkpoint_interval: 100
+  checkpoint_keep_last: 2
+  eval_interval: 100
+  max_grad_norm: null
+  resume: null
+evaluation:
+  num_samples: 100
+  batch_size: 1
+  run_at_start: false
+  run_at_end: true
+  seed: 1234
+  inference_steps: 25
+  dino_model: facebook/dinov2-base
+  save_images: 4
+  dino_threshold: 0.1
+reconstruction:
+  checkpoint: null
+  manifest: ../examples/val.jsonl
+  output_dir: ../outputs/reconstruct
+logging:
+  backends: [local]
+  level: INFO
+  train_interval: 1
+  train_dino_interval: 200
+  wandb:
+    project: defuse
+    entity: null
+    name: null
+    group: null
+    tags: []
+    mode: online
+    run_id: null
+    resume: auto
